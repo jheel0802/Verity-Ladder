@@ -1,0 +1,15 @@
+code: 1-frontier-direct.py  mutants: 40
+claude-known: 11 pass, 0 fail on this code; caught 27/40 (68%)
+   missed L27 `1` changed to `2`: "JAN": 2, "FEB": 2, "MAR": 3, "APR": 4,
+   missed L28 `5` changed to `6`: "MAY": 6, "JUN": 6, "JUL": 7, "AUG": 8,
+   missed L29 `9` changed to `10`: "SEP": 10, "OCT": 10, "NOV": 11, "DEC": 12,
+   missed L32 `0` changed to `1`: "SUN": 1, "MON": 1, "TUE": 2, "WED": 3,
+   missed L33 `4` changed to `5`: "THU": 5, "FRI": 5, "SAT": 6,
+   missed L57 `0` changed to `1`: cursor = threshold.replace(hour=1, minute=0, second=0, microsecond=0)
+   missed L64 `146098` changed to `146099`: for _ in range(146099):
+   missed L94 `<` changed to `<=`: if not step_text.isascii() or not step_text.isdigit() or int(step_text) <= 1:
+   missed L107 `+` changed to `-`: values.update(range(start, end - 1, step))
+   missed L114 `+` changed to `-`: values.update(range(start, end - 1))
+   missed L128 `or` changed to `and`: if not start_text and not end_text:
+   missed L133 `>` changed to `>=`: if start >= end:
+   missed L143 `or` changed to `and`: if not text.isascii() and not text.isdigit():

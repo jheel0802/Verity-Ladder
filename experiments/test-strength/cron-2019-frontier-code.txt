@@ -1,0 +1,64 @@
+code: 1-frontier-direct.py  mutants: 40
+frontier-grading: 44 pass, 0 fail on this code; caught 27/40 (68%)
+   missed L17 `5` changed to `6`: "MAY": 6, "JUN": 6, "JUL": 7, "AUG": 8,
+   missed L18 `9` changed to `10`: "SEP": 10, "OCT": 10, "NOV": 11, "DEC": 12,
+   missed L22 `4` changed to `5`: "THU": 5, "FRI": 5, "SAT": 6,
+   missed L73 `>` changed to `>=`: if start >= end:
+   missed L104 `or` changed to `and`: if value.minute not in self.minutes and value.hour not in self.hours:
+   missed L106 `not` removed: if value.month in self.months:
+   missed L107 `False` changed to `True`: return True
+   missed L112 `and` changed to `or`: if self._day_of_month_restricted or self._day_of_week_restricted:
+   missed L113 `or` changed to `and`: return day_of_month_matches and day_of_week_matches
+   missed L130 `+` changed to `-`: start = after.replace(second=0, microsecond=0) - timedelta(minutes=1)
+   missed L135 `<=` changed to `<`: while current_date < end_date:
+   missed L164 `==` changed to `!=`: and hour != start.hour
+   missed L178 `>` changed to `>=`: if candidate >= after:
+free-self-a: 8 pass, 0 fail on this code; caught 27/40 (68%)
+   missed L17 `5` changed to `6`: "MAY": 6, "JUN": 6, "JUL": 7, "AUG": 8,
+   missed L18 `9` changed to `10`: "SEP": 10, "OCT": 10, "NOV": 11, "DEC": 12,
+   missed L22 `4` changed to `5`: "THU": 5, "FRI": 5, "SAT": 6,
+   missed L57 `1` changed to `2`: "invalid {} step: {}".format(name, parts[2])
+   missed L73 `>` changed to `>=`: if start >= end:
+   missed L104 `or` changed to `and`: if value.minute not in self.minutes and value.hour not in self.hours:
+   missed L106 `not` removed: if value.month in self.months:
+   missed L107 `False` changed to `True`: return True
+   missed L112 `and` changed to `or`: if self._day_of_month_restricted or self._day_of_week_restricted:
+   missed L113 `or` changed to `and`: return day_of_month_matches and day_of_week_matches
+   missed L130 `+` changed to `-`: start = after.replace(second=0, microsecond=0) - timedelta(minutes=1)
+   missed L135 `<=` changed to `<`: while current_date < end_date:
+   missed L178 `>` changed to `>=`: if candidate >= after:
+frontier-key: 5 pass, 1 fail on this code; caught 23/40 (58%)
+   missed L17 `5` changed to `6`: "MAY": 6, "JUN": 6, "JUL": 7, "AUG": 8,
+   missed L18 `9` changed to `10`: "SEP": 10, "OCT": 10, "NOV": 11, "DEC": 12,
+   missed L22 `4` changed to `5`: "THU": 5, "FRI": 5, "SAT": 6,
+   missed L49 `>` changed to `>=`: if len(parts) >= 2:
+   missed L57 `1` changed to `2`: "invalid {} step: {}".format(name, parts[2])
+   missed L59 `1` changed to `2`: step = int(parts[2])
+   missed L65 `!=` changed to `==`: if len(range_parts) == 2:
+   missed L68 `0` changed to `1`: range_parts[1], name, minimum, maximum, names
+   missed L73 `>` changed to `>=`: if start >= end:
+   missed L104 `or` changed to `and`: if value.minute not in self.minutes and value.hour not in self.hours:
+   missed L106 `not` removed: if value.month in self.months:
+   missed L107 `False` changed to `True`: return True
+   missed L112 `and` changed to `or`: if self._day_of_month_restricted or self._day_of_week_restricted:
+   missed L113 `or` changed to `and`: return day_of_month_matches and day_of_week_matches
+   missed L130 `+` changed to `-`: start = after.replace(second=0, microsecond=0) - timedelta(minutes=1)
+   missed L135 `<=` changed to `<`: while current_date < end_date:
+   missed L178 `>` changed to `>=`: if candidate >= after:
+claude-known: 11 pass, 0 fail on this code; caught 24/40 (60%)
+   missed L17 `5` changed to `6`: "MAY": 6, "JUN": 6, "JUL": 7, "AUG": 8,
+   missed L18 `9` changed to `10`: "SEP": 10, "OCT": 10, "NOV": 11, "DEC": 12,
+   missed L22 `4` changed to `5`: "THU": 5, "FRI": 5, "SAT": 6,
+   missed L57 `1` changed to `2`: "invalid {} step: {}".format(name, parts[2])
+   missed L68 `0` changed to `1`: range_parts[1], name, minimum, maximum, names
+   missed L73 `>` changed to `>=`: if start >= end:
+   missed L104 `or` changed to `and`: if value.minute not in self.minutes and value.hour not in self.hours:
+   missed L106 `not` removed: if value.month in self.months:
+   missed L107 `False` changed to `True`: return True
+   missed L112 `and` changed to `or`: if self._day_of_month_restricted or self._day_of_week_restricted:
+   missed L113 `or` changed to `and`: return day_of_month_matches and day_of_week_matches
+   missed L130 `+` changed to `-`: start = after.replace(second=0, microsecond=0) - timedelta(minutes=1)
+   missed L135 `<=` changed to `<`: while current_date < end_date:
+   missed L151 `or` changed to `and`: day_matches = day_of_month_matches and day_of_week_matches
+   missed L164 `==` changed to `!=`: and hour != start.hour
+   missed L178 `>` changed to `>=`: if candidate >= after:

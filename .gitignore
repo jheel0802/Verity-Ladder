@@ -1,0 +1,23 @@
+# Build output and dependencies
+node_modules/
+out/
+*.vsix
+.vscode-test/
+
+# Files the extension writes when used on this repo (current and pre-rename names)
+/.verity.json
+/.verity/
+/.triage.json
+/.triage/
+
+# Keys: never commit them
+.env
+keys.env
+
+# Python caches from re-running the experiment tests
+__pycache__/
+.pytest_cache/
+
+# OS and logs
+.DS_Store
+*.log

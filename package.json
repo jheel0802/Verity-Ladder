@@ -1,0 +1,393 @@
+{
+  "name": "verity-ladder",
+  "displayName": "Verity Ladder",
+  "description": "Free models first, a real check on every answer, and paid models only when free ones fail and you say yes. Plain rules pick the route, not AI.",
+  "version": "0.11.0",
+  "publisher": "jheel",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "llm",
+    "ollama",
+    "groq",
+    "cost",
+    "router",
+    "tests",
+    "mutation testing"
+  ],
+  "main": "./out/vscode/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "verity-ladder.verity",
+        "name": "verity",
+        "fullName": "Verity Ladder",
+        "description": "Free fixes first, paid models only when needed",
+        "isSticky": true,
+        "commands": [
+          {
+            "name": "fix",
+            "description": "Fix the error under the cursor (or all errors in the file)"
+          },
+          {
+            "name": "function",
+            "description": "Write a function from a description or the selected stub"
+          },
+          {
+            "name": "tests",
+            "description": "Write tests for the selected code"
+          },
+          {
+            "name": "feature",
+            "description": "Build a feature: manager writes tests, free models implement (or compare approaches)"
+          },
+          {
+            "name": "setup",
+            "description": "Detect available tools and test each tier"
+          },
+          {
+            "name": "savings",
+            "description": "Show how many requests were handled for free"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "verityLadder.fixDiagnostic",
+        "title": "Fix with Verity Ladder (free first)",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.fixFile",
+        "title": "Fix errors in this file",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.fixFolder",
+        "title": "Fix errors in this folder\u2026",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.writeFunction",
+        "title": "Write function (select a stub, or describe it)",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.writeTests",
+        "title": "Make test cases",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.buildFeature",
+        "title": "Compare build approaches (experiment)\u2026",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.buildFeatureFolder",
+        "title": "Compare build approaches in a folder (experiment)\u2026",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.testSetup",
+        "title": "Test setup",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.setKey",
+        "title": "Set API key",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.createConfig",
+        "title": "Create .verity.json from detected tools",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.showSavings",
+        "title": "Show savings",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.resetHistory",
+        "title": "Reset escalation history",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.undoLast",
+        "title": "Undo last change",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.undoBatch",
+        "title": "Undo last folder run",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.showReport",
+        "title": "Show run report",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.openHistory",
+        "title": "Show project history",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.shareHistory",
+        "title": "Share history with other AI tools (AGENTS.md / CLAUDE.md)",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.openLog",
+        "title": "Open run log (raw)",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.menu",
+        "title": "Fix bug, build feature, make test cases\u2026",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.setup",
+        "title": "Set up AI tools",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.rateModels",
+        "title": "Rate my free models again",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.fixBug",
+        "title": "Fix bug",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.buildMenu",
+        "title": "Build feature",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.buildInFolder",
+        "title": "Build feature in this folder\u2026",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.projectSettings",
+        "title": "Project settings",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.projectNotes",
+        "title": "Edit project notes",
+        "category": "Verity Ladder"
+      },
+      {
+        "command": "verityLadder.writeDocs",
+        "title": "Write docs (README and others)",
+        "category": "Verity Ladder"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "verityLadder.editorMenu",
+          "group": "verityLadder@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "verityLadder.fixFolder",
+          "when": "explorerResourceIsFolder",
+          "group": "verityLadder@1"
+        },
+        {
+          "command": "verityLadder.buildInFolder",
+          "when": "explorerResourceIsFolder",
+          "group": "verityLadder@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "verityLadder.fixDiagnostic",
+          "when": "false"
+        },
+        {
+          "command": "verityLadder.fixFile",
+          "when": "false"
+        },
+        {
+          "command": "verityLadder.fixFolder",
+          "when": "false"
+        },
+        {
+          "command": "verityLadder.writeFunction",
+          "when": "false"
+        },
+        {
+          "command": "verityLadder.writeTests",
+          "when": "false"
+        },
+        {
+          "command": "verityLadder.buildFeature",
+          "when": "false"
+        },
+        {
+          "command": "verityLadder.buildFeatureFolder",
+          "when": "false"
+        },
+        {
+          "command": "verityLadder.testSetup",
+          "when": "false"
+        },
+        {
+          "command": "verityLadder.setKey",
+          "when": "false"
+        },
+        {
+          "command": "verityLadder.createConfig",
+          "when": "false"
+        },
+        {
+          "command": "verityLadder.showSavings",
+          "when": "false"
+        },
+        {
+          "command": "verityLadder.resetHistory",
+          "when": "false"
+        },
+        {
+          "command": "verityLadder.undoBatch",
+          "when": "false"
+        },
+        {
+          "command": "verityLadder.openLog",
+          "when": "false"
+        },
+        {
+          "command": "verityLadder.fixBug",
+          "when": "false"
+        },
+        {
+          "command": "verityLadder.buildMenu",
+          "when": "false"
+        },
+        {
+          "command": "verityLadder.buildInFolder",
+          "when": "false"
+        }
+      ],
+      "verityLadder.editorMenu": [
+        {
+          "command": "verityLadder.fixBug",
+          "group": "1@1"
+        },
+        {
+          "command": "verityLadder.buildMenu",
+          "group": "1@2"
+        },
+        {
+          "command": "verityLadder.writeTests",
+          "group": "1@3"
+        },
+        {
+          "command": "verityLadder.writeDocs",
+          "group": "1@4"
+        },
+        {
+          "command": "verityLadder.setup",
+          "group": "2@1"
+        },
+        {
+          "command": "verityLadder.projectSettings",
+          "group": "2@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Verity Ladder",
+      "properties": {
+        "verityLadder.diagnosticsTimeoutMs": {
+          "type": "number",
+          "default": 4000,
+          "description": "How long to wait for the language server to re-check a file after an edit."
+        },
+        "verityLadder.testStrength.mutants": {
+          "type": "number",
+          "default": 12,
+          "minimum": 0,
+          "description": "Write tests: after the new tests pass, put this many small deliberate bugs into the code (one at a time) and check the tests notice them. 0 turns this off. Each bug is one extra test run."
+        },
+        "verityLadder.testStrength.minimum": {
+          "type": "number",
+          "default": 60,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Write tests: the share of deliberate bugs (percent) the tests must catch. Weaker tests go back to the model with the bugs they missed."
+        },
+        "verityLadder.logFile": {
+          "type": "string",
+          "default": "",
+          "description": "Where to keep the run log. Empty means .verity/runs.jsonl inside each project."
+        },
+        "verityLadder.autoApplyBuiltinFixes": {
+          "type": "boolean",
+          "default": false,
+          "description": "Keep built-in (Tier 0) fixes without asking when they pass the check."
+        },
+        "verityLadder.paidModels": {
+          "type": "string",
+          "enum": [
+            "ask",
+            "never",
+            "auto"
+          ],
+          "default": "ask",
+          "enumDescriptions": [
+            "Ask before each paid model is used, showing what the free models tried (default).",
+            "Never use paid models. Requests stop when free models fail.",
+            "Use paid models when free ones fail, without asking."
+          ],
+          "description": "What happens when free models cannot do a request and a paid model is next."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "verityLadder.menu",
+        "key": "ctrl+alt+t",
+        "mac": "cmd+alt+t"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "verityLadder.editorMenu",
+        "label": "Verity Ladder"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "tsc -p . && node --test out/test/*.test.js",
+    "package": "vsce package --allow-missing-repository --no-rewrite-relative-links"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.5.0"
+  }
+}

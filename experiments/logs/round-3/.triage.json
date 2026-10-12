@@ -1,0 +1,19 @@
+{
+  "tiers": [
+    {"name": "builtin", "provider": "builtin"},
+    {"name": "local", "provider": "openai-compatible", "baseUrl": "http://localhost:11434/v1", "model": "qwen2.5-coder:3b", "enabled": false, "maxContextTokens": 6000, "timeoutMs": 90000},
+    {"name": "free", "provider": "openai-compatible", "baseUrl": "https://api.groq.com/openai/v1", "model": "openai/gpt-oss-120b", "key": "GROQ_API_KEY", "maxContextTokens": 12000, "timeoutMs": 60000},
+    {"name": "gemini", "provider": "openai-compatible", "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai", "model": "auto", "key": "GEMINI_API_KEY", "maxContextTokens": 30000, "timeoutMs": 90000},
+    {"name": "openai", "provider": "openai-compatible", "baseUrl": "https://api.openai.com/v1", "model": "auto", "key": "OPENAI_API_KEY", "paid": true, "maxContextTokens": 60000, "timeoutMs": 90000},
+    {"name": "frontier", "provider": "anthropic", "model": "claude-sonnet-5-5", "key": "ANTHROPIC_API_KEY", "paid": true}
+  ],
+  "testCommand": {
+    "python": "cd backend && venv/bin/python -m pytest ${file} -q",
+    "javascript": "cd frontend && npx vitest run ${file}"
+  },
+  "maxAttempts": 5,
+  "thresholds": {
+    "free": 0,
+    "openai": 6
+  }
+}
