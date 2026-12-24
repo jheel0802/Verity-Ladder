@@ -13,7 +13,7 @@ export interface SavingsData {
   freeTotal: number;
   paidTotal: number;
   byTier: Record<string, number>;
-  /** Escalation history per request type, used by the router's pastEscalations signal. */
+  /** How often the free models could not do a kind of request, used by the router's pastEscalations signal. */
   escalations: Record<string, number>;
 }
 
@@ -53,7 +53,10 @@ export class Savings {
       }
       d.byTier[winnerTier.name] = (d.byTier[winnerTier.name] ?? 0) + 1;
     }
-    const escalated = attempts.filter((a) => a.produced && !a.ok).length > 0;
+    // Only when the free models could not do it. A free model that needed its retry, or a second free
+    // model that solved it, says nothing about needing a paid one.
+    const solvedFree = !!winnerTier && !winnerTier.paid;
+    const escalated = !solvedFree && attempts.some((a) => a.produced && !a.ok);
     const k = `${type}:${signature}`;
     if (escalated) d.escalations[k] = (d.escalations[k] ?? 0) + 1;
     await this.store.update(KEY, d);

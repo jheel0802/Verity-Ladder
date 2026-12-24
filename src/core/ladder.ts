@@ -30,6 +30,11 @@ export interface LadderHooks {
    */
   shouldStopOnUnfixable?(tier: string, votes: number): boolean;
   isCancelled?(): boolean;
+  /**
+   * Tiers the attempt limit must not cut off (paid models). When one attempt is left, the first of these still
+   * waiting goes next, ahead of more tries on other tiers. If it cannot run (declined, no key), those tries go on.
+   */
+  reserveAttemptFor?(tier: string): boolean;
 }
 
 export interface LadderResult {
@@ -52,18 +57,22 @@ export async function runLadder(ladder: string[], hooks: LadderHooks, maxAttempt
   const queue: string[] = [];
   const retriesFor = (t: string) => (typeof sameTierRetries === 'function' ? sameTierRetries(t) : sameTierRetries);
   for (const t of ladder) for (let k = 0; k <= retriesFor(t); k++) queue.push(t);
-  const retryOf = new Map<number, boolean>();
-  queue.forEach((t, idx) => retryOf.set(idx, idx > 0 && queue[idx - 1] === t));
   const skip = new Set<string>();
 
   for (let qi = 0; qi < queue.length; qi++) {
-    const tier = queue[qi];
-    if (skip.has(tier)) continue;
+    if (skip.has(queue[qi])) continue;
     if (hooks.isCancelled?.()) return { attempts, stoppedReason: 'cancelled' };
     if (modelAttempts >= maxAttempts) {
       return { attempts, stoppedReason: `stopped after ${maxAttempts} attempts` };
     }
-    hooks.onProgress?.(retryOf.get(qi) ? `Retrying **${tier}** with the failure…` : `Trying **${tier}**…`);
+    // Never the first attempt: a limit of 1 must not turn into "paid only".
+    if (modelAttempts > 0 && modelAttempts === maxAttempts - 1 && !hooks.reserveAttemptFor?.(queue[qi])) {
+      const next = queue.findIndex((t, i) => i > qi && !skip.has(t) && !!hooks.reserveAttemptFor?.(t));
+      if (next > 0) queue.splice(qi, 0, ...queue.splice(next, 1));
+    }
+    const tier = queue[qi];
+    const isRetry = attempts.some((a) => a.tier === tier && a.produced);
+    hooks.onProgress?.(isRetry ? `Retrying **${tier}** with the failure…` : `Trying **${tier}**…`);
     const t0 = Date.now();
     let candidate: Candidate | null = null;
     try {

@@ -1,6 +1,6 @@
 # Experiments
 
-The question behind AI Triage: **can free models do most coding work if every answer is checked, and where does
+The question behind Verity Ladder (called AI Triage when these ran, so the raw logs use that name): **can free models do most coding work if every answer is checked, and where does
 a paid frontier model actually earn its cost?** A popular answer is "manager and workers": the frontier model plans
 and free models implement. These experiments tested that against simpler options, and the results changed the
 extension's design.

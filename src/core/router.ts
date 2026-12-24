@@ -1,4 +1,4 @@
-import { Condition, Decision, NumericSignal, Rule, Signals, LadderConfig } from './types';
+import { Condition, Decision, NumericSignal, Rule, Signals, LadderConfig, TierConfig } from './types';
 import { LEVEL_NEEDED, LEVEL_RANK, LEVEL_TEXT } from './tools';
 
 function keywordHit(prompt: string, words: string[]): string | undefined {
@@ -25,6 +25,11 @@ function matches(cond: Condition, s: Signals, config: LadderConfig): boolean {
     if (!tier?.maxContextTokens || s.contextTokens <= tier.maxContextTokens) return false;
   }
   return true;
+}
+
+/** Can this tier take a request of this size? A tier without a limit takes any size. */
+export function fitsContext(tier: Pick<TierConfig, 'maxContextTokens'>, tokens: number): boolean {
+  return !tier.maxContextTokens || tokens <= tier.maxContextTokens;
 }
 
 /**
@@ -87,6 +92,19 @@ export function route(signals: Signals, config: LadderConfig): Decision {
     const skipped = ladder.filter(tooWeak);
     reasons.push(`skipped ${skipped.map((n) => `${n} (rated: ${LEVEL_TEXT[config.tiers.find((x) => x.name === n)!.level!]})`).join(', ')}`);
     ladder = kept;
+  }
+  // Skip models the request does not fit into; the next one up may still be free.
+  const tierNamed = (n: string) => config.tiers.find((x) => x.name === n)!;
+  const isModel = (n: string) => tierNamed(n).provider !== 'builtin';
+  const tooSmall = ladder.filter((n) => isModel(n) && !fitsContext(tierNamed(n), signals.contextTokens));
+  if (tooSmall.length) {
+    const fitting = ladder.filter((n) => !tooSmall.includes(n));
+    if (fitting.some(isModel)) {
+      reasons.push(`skipped ${tooSmall.map((n) => `${n} (limit ${tierNamed(n).maxContextTokens} tokens)`).join(', ')}: the request is too large`);
+      ladder = fitting;
+    } else {
+      reasons.push("the request is larger than every model's limit");
+    }
   }
   if (reasons.length === 0) reasons.push('default starting tier');
 

@@ -184,6 +184,8 @@ export async function climb(
   const attempt = hooks.attempt;
   hooks = {
     ...hooks,
+    // Free models and their retries must not use up the limit before the paid model gets its one try.
+    reserveAttemptFor: (tier) => !!tierOf(config, tier).paid,
     attempt: async (tier, previous) => {
       const t = tierOf(config, tier);
       if (t.paid) {
