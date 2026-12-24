@@ -1,8 +1,8 @@
-# AI Triage
+# Verity Ladder
 
 **Verification-driven model routing for AI-generated code, as a VS Code extension.**
 
-AI-generated code is only useful once you know it works, and most tools leave that check to you. AI Triage builds
+AI-generated code is only useful once you know it works, and most tools leave that check to you. Verity Ladder builds
 verification into the workflow: every code change is applied and run through the checks that apply to it (the
 editor's errors, the project's tests, examples in a docstring), and a change that fails is rolled back. The failure
 itself becomes the input to the next attempt. Checks show that code meets what they test, not that it is correct
@@ -54,9 +54,9 @@ flowchart TD
 
 | Component | What it does | Code |
 | --- | --- | --- |
-| **Router** | Picks the starting model and the ladder above it from deterministic rules: request type, context size, words like "concurrency", whether a quick fix exists, past escalations for similar requests. Every decision lists its reasons. | `src/core/router.ts` |
+| **Router** | Picks the starting model and the ladder above it from deterministic rules: request type, context size, words like "concurrency", whether a quick fix exists, how often free models failed similar requests. Models with too small a context limit are skipped. Every decision lists its reasons. | `src/core/router.ts` |
 | **Capability ratings** | At setup, each free model does three small coding tasks (fix a bug, write a function, build a small feature) checked in a sandbox. The router skips models rated below what a request needs. | `src/core/rating.ts`, `tools.ts` |
-| **Attempt loop** | A state machine over the ladder: attempt, verify, keep or roll back. A failed free model gets one retry with the exact failure; then the next model gets the failures of all previous attempts. Attempts are capped. | `src/core/ladder.ts` |
+| **Attempt loop** | A state machine over the ladder: attempt, verify, keep or roll back. A failed free model gets one retry with the exact failure (Fix bug goes straight to the next model); then the next model gets the failures of all previous attempts. Attempts are capped, and the last one is kept for a paid model if there is one. | `src/core/ladder.ts` |
 | **Verifiers** | One per job: target errors gone and none added; project tests pass; docstring examples return the documented values; new tests pass *and* catch deliberate bugs put into the code. Only problems that stop code running fail an answer; type-checker style findings are reported but don't. | `src/vscode/tasks.ts`, `feature.ts`, `mutation.ts`, `examples.ts` |
 | **Rollback** | Snapshots before every attempt, restored exactly on failure or undo, including files a model created across a package. | `src/vscode/target.ts` |
 | **Escalation policy** | Paid models are never retried, need the developer's approval (or a setting that allows them), and Build feature runs have a paid token budget. | `src/vscode/tasks.ts` |
@@ -78,7 +78,7 @@ The engine in `src/core/` has no VS Code dependency, so it could also back a CLI
 ## Using it
 
 1. Install the `.vsix` (see [Development](#development)): Extensions → `…` → **Install from VSIX…**
-2. Run **AI Triage: Set up AI tools.** It finds local models (Ollama), the Claude Code CLI and existing API keys,
+2. Run **Verity Ladder: Set up AI tools.** It finds local models (Ollama), the Claude Code CLI and existing API keys,
    offers free providers to add, and rates the free models.
 3. In a project, press **Cmd+Alt+T** (Ctrl+Alt+T on Windows and Linux):
 
@@ -99,7 +99,7 @@ file.
 
 ## Reference
 
-- [docs/configuration.md](docs/configuration.md): settings, `.triage.json`, providers, files AI Triage writes.
+- [docs/configuration.md](docs/configuration.md): settings, `.verity.json`, providers, files Verity Ladder writes.
 - [experiments/](experiments/README.md): method, results, generated code, tests and raw logs.
 
 ### Development
@@ -107,7 +107,7 @@ file.
 ```bash
 npm install
 npm test           # compiles and runs the unit tests
-npm run package    # builds ai-triage-<version>.vsix
+npm run package    # builds verity-ladder-<version>.vsix
 ```
 
 Press F5 in VS Code to start an Extension Development Host.
@@ -117,7 +117,7 @@ Press F5 in VS Code to start an Extension Development Host.
 - Fix bug works on errors the editor reports, not on code that runs but does the wrong thing.
 - Building across several files supports Python packages.
 - Docstring examples run for Python and plain JavaScript; the test-strength check for Python and JavaScript/TypeScript.
-- Chat (`@triage`) needs GitHub Copilot Chat. Everything else works without it.
+- Chat (`@verity`) needs GitHub Copilot Chat. Everything else works without it.
 
 ### License
 

@@ -52,7 +52,7 @@ provider and model match). Tiers are tried in the order listed.
 | `paid` | counts as paid: asked before use, never retried |
 | `level` | `fix`, `function`, `feature` or `none`; normally set by the setup rating, can be set by hand |
 | `enabled` | `false` keeps the tier in the file but never uses it |
-| `maxContextTokens`, `maxOutputTokens`, `timeoutMs` | limits; Groq gets 16,384 output tokens unless set |
+| `maxContextTokens`, `maxOutputTokens`, `timeoutMs` | limits; a request larger than `maxContextTokens` skips this tier (Build feature does not check this yet); Groq gets 16,384 output tokens unless set |
 | `price` | `{ "input": 1.25, "output": 10 }` in US dollars per million tokens, to show cost in reports |
 | `command`, `args`, `continueSession` | `claude-cli` only |
 
@@ -68,7 +68,7 @@ If a configured model has been retired, the provider's own model list is used to
 | `thresholds` | routing score needed to start at each model tier |
 | `extraRules` / `rules` | add routing rules, or replace the defaults: `{ "when": { "keywordsAny": ["regex"] }, "addScore": -2, "reason": "regex is easy" }` |
 | `maxTier` | never go above this tier |
-| `maxAttempts` | attempts before stopping (default 4) |
+| `maxAttempts` | attempts before stopping (default 4). The last one is kept for a paid model when there is one; if you decline it, free models use it |
 | `sameTierRetries` | extra tries a free tier gets with the exact failure before the next tier (default 1; paid tiers never retry) |
 | `maxPaidOutputTokens` | Build feature: paid output token budget per run (default 10,000) |
 

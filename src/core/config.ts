@@ -7,11 +7,6 @@ export const DEFAULT_RULES: Rule[] = [
     reason: 'a built-in quick fix exists',
   },
   {
-    when: { exceedsContextOf: 'free' },
-    addScore: 10,
-    reason: 'context is too large for the free tier',
-  },
-  {
     when: { keywordsAny: ['architecture', 'race condition', 'concurrency', 'deadlock', 'across files', 'multi-file', 'security', 'thread-safe'] },
     addScore: 6,
     reason: 'request mentions a hard topic',

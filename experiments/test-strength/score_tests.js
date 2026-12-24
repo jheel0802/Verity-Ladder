@@ -1,4 +1,4 @@
-// Score test files against the same code with the same deliberate bugs (AI Triage's mutation engine).
+// Score test files against the same code with the same deliberate bugs (Verity Ladder's mutation engine).
 // Works in a scratch folder: the code is saved as target_mod.py and the tests' imports point to it.
 // usage: node score_tests.js <python> <importPath> <codeFile> <maxMutants> <label=testfile>...
 const fs = require('fs'), os = require('os'), path = require('path'), { execSync } = require('child_process');
